@@ -1,0 +1,59 @@
+/* Body & Scene */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  perspective: 1000px;
+  font-family: sans-serif;
+}
+
+.scene {
+  width: 250px;
+  height: 250px;
+  perspective: 1000px;
+}
+
+/* Cube */
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+/* Faces */
+.face {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(0,150,255,0.5);
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.3);
+  color: #fff;
+  user-select: none;
+}
+
+/* Position each face */
+.front  { transform: rotateY(0deg) translateZ(125px); }
+.back   { transform: rotateY(180deg) translateZ(125px); }
+.right  { transform: rotateY(90deg) translateZ(125px); }
+.left   { transform: rotateY(-90deg) translateZ(125px); }
+.top    { transform: rotateX(90deg) translateZ(125px); }
+.bottom { transform: rotateX(-90deg) translateZ(125px); }
+
+/* Responsive */
+@media (max-width: 500px) {
+  .scene, .cube, .face {
+    width: 200px;
+    height: 200px;
+  }
+}
